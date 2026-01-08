@@ -1,0 +1,7 @@
+# Cloudflare Workers 配置
+name = "2fa-authenticator"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+[site]
+bucket = "./src"

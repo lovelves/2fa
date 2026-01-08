@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2FA 验证器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>2FA 验证器</h1>
+      <button id="add-key-btn" class="btn btn-primary">+ 添加密钥</button>
+    </header>
+
+    <main class="main-content">
+      <div id="key-list" class="key-list">
+        <!-- Key entries will be rendered here -->
+      </div>
+      <div id="empty-state" class="empty-state">
+        <p>暂无密钥</p>
+        <p>点击上方按钮添加您的第一个密钥</p>
+      </div>
+    </main>
+
+    <!-- Add Key Modal -->
+    <div id="add-modal" class="modal hidden">
+      <div class="modal-overlay"></div>
+      <div class="modal-content">
+        <h2>添加新密钥</h2>
+        <form id="add-key-form">
+          <div class="form-group">
+            <label for="secret-input">密钥 (Base32)</label>
+            <input type="text" id="secret-input" placeholder="请输入Base32编码的密钥" required>
+            <span id="secret-error" class="error-message"></span>
+          </div>
+          <div class="form-group">
+            <label for="name-input">账户名称 (可选)</label>
+            <input type="text" id="name-input" placeholder="例如: Google, GitHub">
+          </div>
+          <div class="modal-actions">
+            <button type="button" id="cancel-btn" class="btn btn-secondary">取消</button>
+            <button type="submit" class="btn btn-primary">添加</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
